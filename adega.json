@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-11",
+ "atualizado": "2026-11-21",
  "nota_harmonizacao": "[Sugestão] Harmonizações propostas pelo Claude com base no estilo de cada vinho",
  "vinhos": [
   {
@@ -89,7 +89,7 @@
    "guarda_ate": 2031,
    "guarda_fonte": "[Inferência] potencial de guarda 6–8 anos (vinoverace.com.br, cainellibebidas.com.br)",
    "locais": {
-    "Adega inferior": 1
+    "Geladeira": 1
    },
    "harmonizacao_fonte": "produtor (contrarrótulo)",
    "nivel": "mesa"
@@ -421,8 +421,8 @@
    "guarda_ate": 2035,
    "guarda_fonte": "[Verificado — Catena Zapata] 'para beber agora e nos próximos 15 anos'",
    "locais": {
-    "Adega inferior": 1,
-    "Cava": 2
+    "Adega inferior": 2,
+    "Cava": 1
    },
    "harmonizacao_fonte": "",
    "amadurecimento": "18 meses em carvalho francês · sem clarificar nem filtrar",
@@ -529,7 +529,7 @@
    "regiao": "Agrelo + Lunlunta, Mendoza",
    "pais": "Mendoza, Argentina",
    "tipo": "tinto",
-   "quantidade": 7,
+   "quantidade": 6,
    "valor": "",
    "local": "",
    "harmonizacao": "Picanha e maminha na brasa; costela; queijos curados",
@@ -544,7 +544,6 @@
    "guarda_fonte": "[Inferência] linha D.V. Catena costuma pedir 2–3 anos de garrafa e guarda de ~10 anos; safra 2025 muito jovem",
    "locais": {
     "Adega inferior": 4,
-    "Geladeira": 1,
     "Cava": 2
    },
    "harmonizacao_fonte": "",
@@ -868,6 +867,11 @@
    "id": "perro-callejero-blend-de-malbec-mosquita-muerta-2024",
    "data": "2026-11-11",
    "nota": "baixa no inventário (consumida antes, sem registro)"
+  },
+  {
+   "id": "d-v-catena-cabernet-malbec-catena-zapata-2025",
+   "data": "2026-11-20",
+   "nota": "consumida (estava na geladeira)"
   }
  ],
  "locais_capacidade": {
