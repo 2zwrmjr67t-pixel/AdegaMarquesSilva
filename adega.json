@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-21",
+ "atualizado": "2026-12-04",
  "nota_harmonizacao": "[Sugestão] Harmonizações propostas pelo Claude com base no estilo de cada vinho",
  "vinhos": [
   {
@@ -72,7 +72,7 @@
    "regiao": "Bento Gonçalves, RS",
    "pais": "Brasil",
    "tipo": "branco",
-   "quantidade": 1,
+   "quantidade": 0,
    "valor": "",
    "local": "",
    "harmonizacao": "Entradas, saladas e quiches; carnes brancas e aves leves; peixes com molhos suaves; frutos do mar",
@@ -88,9 +88,7 @@
    "guarda_de": 2024,
    "guarda_ate": 2031,
    "guarda_fonte": "[Inferência] potencial de guarda 6–8 anos (vinoverace.com.br, cainellibebidas.com.br)",
-   "locais": {
-    "Geladeira": 1
-   },
+   "locais": {},
    "harmonizacao_fonte": "produtor (contrarrótulo)",
    "nivel": "mesa"
   },
@@ -871,6 +869,11 @@
   {
    "id": "d-v-catena-cabernet-malbec-catena-zapata-2025",
    "data": "2026-11-20",
+   "nota": "consumida (estava na geladeira)"
+  },
+  {
+   "id": "chardonnay-reserva-bodega-iribarrem-2023",
+   "data": "2026-11-28",
    "nota": "consumida (estava na geladeira)"
   }
  ],
