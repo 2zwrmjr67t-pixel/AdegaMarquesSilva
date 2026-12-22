@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04",
+ "atualizado": "2026-12-22",
  "nota_harmonizacao": "[Sugestão] Harmonizações propostas pelo Claude com base no estilo de cada vinho",
  "vinhos": [
   {
@@ -41,7 +41,7 @@
    "regiao": "Perdriel, Luján de Cuyo",
    "pais": "",
    "tipo": "tinto",
-   "quantidade": 1,
+   "quantidade": 0,
    "valor": "",
    "local": "",
    "harmonizacao": "Bife de chorizo ou ancho na parrilla; cordeiro ao forno; queijos curados (parmesão, grana)",
@@ -57,9 +57,7 @@
    "guarda_de": 2025,
    "guarda_ate": 2036,
    "guarda_fonte": "[Inferência] nenhuma crítica publicou janela da safra 2022; fichas de loja indicam guarda de 10–15 anos e o estilo (15,2%, 24 meses em carvalho novo) pede alguns anos de garrafa",
-   "locais": {
-    "Adega superior": 1
-   },
+   "locais": {},
    "harmonizacao_fonte": "",
    "nivel": "topo"
   },
@@ -420,7 +418,7 @@
    "guarda_fonte": "[Verificado — Catena Zapata] 'para beber agora e nos próximos 15 anos'",
    "locais": {
     "Adega inferior": 2,
-    "Cava": 1
+    "Adega superior": 1
    },
    "harmonizacao_fonte": "",
    "amadurecimento": "18 meses em carvalho francês · sem clarificar nem filtrar",
@@ -875,6 +873,11 @@
    "id": "chardonnay-reserva-bodega-iribarrem-2023",
    "data": "2026-11-28",
    "nota": "consumida (estava na geladeira)"
+  },
+  {
+   "id": "judas-sottano-2022",
+   "data": "2026-12-22",
+   "nota": "consumida (estava na adega superior)"
   }
  ],
  "locais_capacidade": {
