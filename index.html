@@ -77,6 +77,26 @@
   .nv { display:flex; gap:6px; flex-wrap:wrap; }
   .foot { text-align:center; margin-top:34px; font-size:13px; color:var(--muted); font-style:italic; line-height:1.6; }
   .empty { text-align:center; font-style:italic; color:var(--muted); margin:30px 0; }
+  /* registro */
+  .acoes { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .bt, .bt-s { font-family:inherit; min-height:44px; border-radius:22px; cursor:pointer; }
+  .bt { width:100%; font-size:16px; background:var(--wine); color:var(--bg); border:0.5px solid var(--wine); padding:6px 14px; }
+  .bt.sec { background:transparent; color:var(--wine); }
+  .bt:disabled { opacity:.4; }
+  .bt-s { font-size:14px; background:var(--paper); color:var(--wine); border:0.5px solid var(--line); padding:4px 14px; flex:none; }
+  .pend { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:0.5px solid var(--dot); overflow-wrap:anywhere; }
+  .folha { width:100%; max-width:620px; max-height:88vh; margin:auto auto 0; border:0; border-radius:18px 18px 0 0; background:var(--bg); color:var(--ink); padding:20px 20px calc(env(safe-area-inset-bottom) + 20px); }
+  .folha::backdrop { background:rgba(43,35,32,.45); }
+  .folha h2 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; font-size:26px; color:var(--wine); margin:0 40px 12px 0; }
+  .folha label { display:block; font-variant:small-caps; letter-spacing:.1em; font-size:13px; color:var(--muted); margin-bottom:12px; }
+  .folha select, .folha input, .folha textarea { display:block; width:100%; margin-top:4px; font-family:'EB Garamond',Georgia,serif; font-size:17px; font-variant:normal; letter-spacing:0; color:var(--ink); background:var(--paper); border:0.5px solid var(--line); border-radius:10px; min-height:44px; padding:8px 10px; }
+  .folha textarea { margin-bottom:12px; }
+  .folha code { font-size:13px; overflow-wrap:anywhere; -webkit-user-select:all; user-select:all; }
+  .folha .par { display:flex; gap:8px; margin-bottom:12px; }
+  .fechar { position:absolute; top:10px; right:10px; width:44px; height:44px; border:0; background:none; font-size:28px; color:var(--muted); cursor:pointer; }
+  .aviso { position:fixed; left:16px; right:16px; bottom:calc(env(safe-area-inset-bottom) + 16px); z-index:20; max-width:588px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--ink); color:var(--bg); border-radius:14px; padding:10px 14px; }
+  .aviso[hidden] { display:none; }
+  .linkb { font-family:inherit; font-style:italic; font-size:14px; color:var(--wine); background:none; border:0; min-height:44px; text-decoration:underline; cursor:pointer; }
   /* ficha */
   .hero { position:relative; background:var(--sand); height:min(62vh, 440px); display:flex; align-items:center; justify-content:center; overflow:hidden; }
   .hero img { width:100%; height:100%; object-fit:contain; background:var(--sand); }
@@ -114,6 +134,9 @@
 </head>
 <body>
 <div id="app"><p class="empty" style="margin-top:80px">Abrindo a adega…</p></div>
+<script src="cripto.js"></script>
+<script src="registro.js"></script>
+<script src="painel.js"></script>
 <script>
 const DATA_URL = "adega.json";
 const CACHE_KEY = "adega-marques-silva-carta-cache";
@@ -246,6 +269,8 @@ function adega() {
   </div></div>
   <div class="stick"><div class="filters">${pill("f", "todos", filtro === "todos", "Todos", total)}${porTipo.map(([t, l, , n]) => pill("f", t, filtro === t, l, n)).join("")}</div></div>
   <div class="bd"><div class="filters">${pill("n", "todos", nivelF === "todos", "Todas")}${NIVEIS.map(([k, l, c]) => pill("n", k, nivelF === k, l, ativos.filter((w) => w.nivel === k).reduce((a, w) => a + qtd(w), 0), nivelF === k ? `background:${c};border-color:${c}` : `color:${c};border-color:${c}66`)).join("")}</div>`;
+  html += `<div class="acoes"><button class="bt" id="a-pegar">Peguei uma garrafa</button><button class="bt sec" id="a-ditar">Ditar ajuste</button></div><div id="pendentes">${AdegaPainel.htmlPendentes()}</div>`;
+
   const cap = D.locais_capacidade || {};
   const usados = {};
   ativos.forEach((w) => Object.entries(w.locais || {}).forEach(([k, n]) => { usados[k] = (usados[k] || 0) + Number(n); }));
@@ -260,16 +285,32 @@ function adega() {
   html += `<div class="hrow"><div class="h">Prateleira</div><input class="search" id="busca" type="search" placeholder="buscar…" autocomplete="off" autocorrect="off" value="${esc(busca)}" /></div>`;
   html += `<div id="lista">${htmlLista()}</div>`;
 
-  html += `<div class="foot">Atualizada em ${fmtData(D.atualizado)} · alterações pelo chat com o Claude.</div></div>`;
+  html += `<div class="foot">Atualizada em ${fmtData(D.atualizado)} · estoque aplicado às 23h.<br><button class="linkb" id="a-config">Configurar envio</button></div></div>`;
   const app = document.getElementById("app");
   app.innerHTML = html;
   app.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { filtro = b.dataset.f; redesenhar(); });
   app.querySelectorAll("[data-n]").forEach((b) => b.onclick = () => { nivelF = b.dataset.n; redesenhar(); });
   abrirAoTocar(app);
+  document.getElementById("a-pegar").onclick = () => AdegaPainel.pegar();
+  document.getElementById("a-ditar").onclick = AdegaPainel.ditar;
+  document.getElementById("a-config").onclick = AdegaPainel.configurar;
+  ligarDesfazer();
   document.getElementById("busca").oninput = (e) => {
     busca = e.target.value;
     for (const [id, f] of [["prontos", htmlProntos], ["lista", htmlLista]]) { const el = document.getElementById(id); el.innerHTML = f(); abrirAoTocar(el); }
   };
+}
+
+function ligarDesfazer() {
+  document.querySelectorAll("[data-desfazer]").forEach((b) => b.onclick = () => AdegaRegistro[b.textContent === "Ok" ? "dispensar" : "desfazer"](b.dataset.desfazer));
+}
+
+// Um registro mudou: atualiza sem recriar o campo de busca nem perder a posição
+function aoMudarRegistro() {
+  if (!D) return;
+  const p = document.getElementById("pendentes");
+  if (p) { p.innerHTML = AdegaPainel.htmlPendentes(); ligarDesfazer(); const l = document.getElementById("lista"); l.innerHTML = htmlLista(); abrirAoTocar(l); }
+  else redesenhar();
 }
 
 function card(w) {
@@ -279,7 +320,7 @@ function card(w) {
     ${s ? `<span class="dotst" style="background:${s.cor}" title="${esc(s.txt)}"></span>` : ""}
     ${img}
     <div class="cap"><div class="nm">${esc(w.nome)}</div><div class="mt">${esc(w.produtor)} · ${esc(safraCurta(w))}</div>${nivelInfo(w) ? `<div class="tag" style="color:${nivelInfo(w)[2]}">${nivelInfo(w)[1]}</div>` : ""}
-    <div class="row"><span>${esc(locCurto(w))}</span><span class="q">${plural(qtd(w))}</span></div></div></div>`;
+    <div class="row"><span>${esc(locCurto(w))}</span><span class="q">${plural(qtd(w))}</span></div>${AdegaRegistro.pendentes(w.id) ? `<div class="tag" style="color:var(--terra)">−${AdegaRegistro.pendentes(w.id)} pendente</div>` : ""}</div></div>`;
 }
 
 function campo(lb, v) { return v ? `<div class="lb">${lb}</div><p class="tx">${esc(v)}</p>` : ""; }
@@ -313,6 +354,8 @@ function ficha(w) {
       <div class="f-sub">${esc([safraCurta(w), tipoNome, plural(qtd(w))].filter(Boolean).join(" · "))}</div>
       ${locLongo(w) ? `<div class="f-sub" style="font-size:14px;margin-top:2px">${esc(locLongo(w))}</div>` : ""}
       ${nivelInfo(w) ? `<div style="text-align:center;margin-top:6px"><span class="badge" style="color:${nivelInfo(w)[2]}">${nivelInfo(w)[1]}</span></div>` : ""}
+      <div class="acoes" style="grid-template-columns:1fr"><button class="bt" id="f-pegar">Peguei uma garrafa</button></div>
+      ${AdegaRegistro.pendentes(w.id) ? `<p class="note" style="text-align:center;color:var(--terra)">${plural(AdegaRegistro.pendentes(w.id))} pendente de baixa</p>` : ""}
       ${janela(w)}
       ${hs.length ? `<div class="pair"><div class="lb">Vai bem com</div><ul>${hs.map((h) => `<li>${esc(h.charAt(0).toUpperCase() + h.slice(1))}</li>`).join("")}</ul></div>` : ""}
       ${campo("Uvas", w.composicao || w.uva)}
@@ -329,6 +372,7 @@ function ficha(w) {
   const app = document.getElementById("app");
   app.innerHTML = html;
   document.getElementById("voltar").onclick = () => { if (history.length > 1) history.back(); else location.hash = ""; };
+  document.getElementById("f-pegar").onclick = () => AdegaPainel.pegar(w.id);
   const v = document.getElementById("virar");
   if (v) v.onclick = () => { lado = lado === "frente" ? "verso" : "frente"; ficha(w); };
 }
@@ -336,11 +380,16 @@ function ficha(w) {
 function fmtData(s) { const m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}/${m[2]}/${m[1]}` : esc(s || ""); }
 
 window.addEventListener("hashchange", rota);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && D) carregar(); });
+async function sincronizar() {
+  await AdegaRegistro.enviar();
+  if (await AdegaRegistro.conferir()) await carregar(); // algo foi aplicado: busca o estoque novo
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && D) { carregar(); sincronizar(); } });
 window.addEventListener("online", carregar);
+window.addEventListener("online", sincronizar);
 window.addEventListener("offline", carregar);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).catch(() => {});
-carregar();
+carregar().then(() => { AdegaRegistro.iniciar(aoMudarRegistro); sincronizar(); });
 </script>
 </body>
 </html>

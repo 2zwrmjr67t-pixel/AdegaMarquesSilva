@@ -3,11 +3,12 @@
 // com x-adega-cache para a tela avisar de quando é o estoque.
 const PREFIXO = "adega-", CACHE = PREFIXO + "v1", ESPERA = 3000;
 const BASE = new URL("./", self.location).href;
+const CODIGO = ["cripto.js", "registro.js", "painel.js"];
 const PAGINA = BASE + "index.html", ESTOQUE = BASE + "adega.json";
 
 self.addEventListener("install", (e) => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
-  await c.addAll([PAGINA, ESTOQUE, BASE + "apple-touch-icon.png"].map((u) => new Request(u, { cache:"no-cache" })));
+  await c.addAll([PAGINA, ESTOQUE, ...CODIGO.map((f) => BASE + f), BASE + "apple-touch-icon.png"].map((u) => new Request(u, { cache:"no-cache" })));
   await self.skipWaiting();
 })()));
 
@@ -59,6 +60,7 @@ self.addEventListener("fetch", (e) => {
   if (!u.href.startsWith(BASE)) return;
   const cam = (u.origin + u.pathname).slice(BASE.length);
   if (cam === "" || cam === "index.html") return e.respondWith(redePrimeiro(e, PAGINA));
+  if (CODIGO.includes(cam)) return e.respondWith(redePrimeiro(e, BASE + cam));
   if (cam === "adega.json") return e.respondWith(redePrimeiro(e, ESTOQUE));
   if (/^fotos\//.test(cam)) return e.respondWith(guardadaPrimeiro(e, true));
   if (cam === "apple-touch-icon.png") return e.respondWith(guardadaPrimeiro(e, true));

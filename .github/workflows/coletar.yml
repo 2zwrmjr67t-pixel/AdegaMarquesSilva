@@ -1,0 +1,41 @@
+name: Coletar registros do app
+
+# 07h17, 15h17 e 22h17 de Brasília (o GitHub usa UTC e pode atrasar)
+on:
+  schedule:
+    - cron: "17 1,10,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coletar
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Coletar e gravar
+        env:
+          ADEGA_SENHA: ${{ secrets.ADEGA_SENHA }}
+          RELAY_URL: ${{ vars.RELAY_URL || 'https://adega-reserva.p6yrz74zjf.workers.dev' }}
+        run: |
+          git config user.name "adega-coleta"
+          git config user.email "adega-coleta@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node scripts/coletar.js
+            git add fila.json
+            if git diff --cached --quiet; then echo "Nada novo"; exit 0; fi
+            git commit -q -m "Fila: registros do app"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
