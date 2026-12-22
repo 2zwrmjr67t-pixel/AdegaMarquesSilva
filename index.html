@@ -20,21 +20,27 @@
   .d { font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; }
   .sc { font-variant:small-caps; letter-spacing:.1em; color:var(--muted); font-size:13px; }
   .mt { font-size:13px; color:var(--muted); }
-  .hd { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:0.5px solid var(--line); padding: calc(env(safe-area-inset-top) + 16px) 20px 10px; }
+  .hd { padding: calc(env(safe-area-inset-top) + 16px) 20px 2px; }
+  .stick { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:0.5px solid var(--line); padding: env(safe-area-inset-top) 20px 0; }
+  .stick .filters { margin:0 auto; max-width:720px; }
+  .offline { background:var(--terra); color:var(--paper); font-size:14px; text-align:center; padding: calc(env(safe-area-inset-top) + 6px) 12px 6px; }
+  .offline + .hd { padding-top:12px; }
   .hd-in, .bd { max-width:720px; margin:0 auto; }
   .top { display:flex; justify-content:space-between; align-items:flex-end; }
   .title { font-size:26px; color:var(--wine); line-height:1.05; }
   .total { font-size:34px; color:var(--wine); line-height:1; text-align:right; }
   .bar { display:flex; height:5px; border-radius:3px; overflow:hidden; margin:12px 0 0; background:var(--sand); }
-  .filters { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
-  .pill { font-family:inherit; font-size:14px; border:0.5px solid var(--line); border-radius:14px; padding:3px 11px; color:var(--soft); background:transparent; cursor:pointer; }
+  .filters { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+  .filters::-webkit-scrollbar { display:none; }
+  .pill { flex:none; min-height:44px; min-width:44px; padding:0; border:0; background:none; font-family:inherit; font-size:14px; color:var(--soft); cursor:pointer; }
+  .pill span.v { display:inline-block; border:0.5px solid var(--line); border-radius:14px; padding:4px 11px; white-space:nowrap; }
   .pill .n { color:var(--muted); font-size:12px; margin-left:3px; }
-  .pill.on { background:var(--wine); color:var(--bg); border-color:var(--wine); }
+  .pill.on span.v { background:var(--wine); color:var(--bg); border-color:var(--wine); }
   .pill.on .n { color:#E6CFC4; }
   .bd { padding:6px 20px calc(env(safe-area-inset-bottom) + 40px); }
   .h { font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:22px; color:var(--wine); margin:22px 0 10px; }
   .hrow { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
-  .search { border:0; border-bottom:0.5px solid var(--dot); background:transparent; font-family:inherit; font-style:italic; font-size:15px; color:var(--ink); padding:4px 2px; width:150px; outline:none; text-align:right; }
+  .search { border:0; border-bottom:0.5px solid var(--dot); background:transparent; font-family:inherit; font-style:italic; font-size:16px; color:var(--ink); min-height:44px; border-radius:0; padding:4px 2px; width:150px; outline:none; text-align:right; }
   .ready { display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; }
   .rd { border-left:2px solid var(--olive); padding:2px 0 2px 10px; cursor:pointer; }
   .rd.urg { border-left-color:var(--terra); }
@@ -61,7 +67,6 @@
   .cap .nm { font-family:'Cormorant Garamond',Georgia,serif; font-size:17px; line-height:1.1; }
   .cap .row { display:flex; justify-content:space-between; margin-top:5px; font-size:13px; color:var(--muted); }
   .cap .q { color:var(--olive); font-style:italic; }
-  .gone { opacity:.55; }
   .tag { display:inline-block; font-variant:small-caps; letter-spacing:.08em; font-size:12px; margin-top:3px; }
   .occ { display:grid; grid-template-columns:1fr; gap:9px; }
   .occ .r { display:grid; grid-template-columns:118px 1fr auto; align-items:center; gap:10px; font-size:14px; }
@@ -81,8 +86,8 @@
   .hero.sem .lab { width:150px; height:190px; flex:none; border-radius:8px; border:0.5px solid rgba(0,0,0,.08); }
   .hero.sem .lab .ln { font-size:21px; }
   .hero.sem .lab .lp { font-size:11px; }
-  .back { position:absolute; top: calc(env(safe-area-inset-top) + 14px); left:16px; z-index:3; background:rgba(250,246,238,.92); border:0.5px solid var(--line); border-radius:14px; padding:4px 12px; font-family:inherit; font-variant:small-caps; letter-spacing:.1em; font-size:14px; color:var(--soft); cursor:pointer; }
-  .flip { position:absolute; bottom:12px; right:12px; z-index:3; background:rgba(250,246,238,.92); border:0.5px solid var(--line); border-radius:14px; padding:3px 11px; font-family:inherit; font-size:13px; font-style:italic; color:var(--soft); cursor:pointer; }
+  .back { position:absolute; top: calc(env(safe-area-inset-top) + 14px); left:16px; z-index:3; min-height:44px; background:rgba(250,246,238,.92); border:0.5px solid var(--line); border-radius:22px; padding:4px 14px; font-family:inherit; font-variant:small-caps; letter-spacing:.1em; font-size:14px; color:var(--soft); cursor:pointer; }
+  .flip { position:absolute; bottom:12px; right:12px; z-index:3; min-height:44px; background:rgba(250,246,238,.92); border:0.5px solid var(--line); border-radius:22px; padding:3px 14px; font-family:inherit; font-size:13px; font-style:italic; color:var(--soft); cursor:pointer; }
   .fb { max-width:620px; margin:0 auto; padding:18px 22px calc(env(safe-area-inset-bottom) + 40px); }
   .f-prod { text-align:center; }
   .f-name { text-align:center; font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; font-size:32px; line-height:1.08; color:var(--wine); margin:4px 0; }
@@ -113,15 +118,15 @@
 const DATA_URL = "adega.json";
 const CACHE_KEY = "adega-marques-silva-carta-cache";
 const TIPOS = [["tinto","Tintos","#5C1220"],["branco","Brancos","#C9A75A"],["espumante","Espumantes","#5B6B3A"],["rose","Rosés","#C98A7A"],["fortificado","Fortificados","#4A2A1A"]];
-const CERT = { verificado:"Verificado", inferencia:"Inferência", nao_verificado:"Não verificado" };
+const CERT = { verificado:"Rótulo verificado", inferencia:"Inferência", nao_verificado:"Não verificado" };
 const ANO = new Date().getFullYear();
-let D = null, filtro = "todos", busca = "", origem = "", lado = "frente";
+let D = null, bruto = "", filtro = "todos", busca = "", origem = "", lado = "frente";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const ehSafra = (s) => /^\d{4}$/.test(String(s || "").trim());
 const safraCurta = (w) => ehSafra(w.safra) ? w.safra : (w.safra && !String(w.safra).startsWith("[") ? "NV" : "s/ safra");
-const paisBase = (w) => { const p = String(w.pais || ""); return p.includes(",") ? p.split(",").pop().trim() : p.trim(); };
 const qtd = (w) => Number(w.quantidade) || 0;
+const semAcento = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const plural = (n) => n + (n === 1 ? " garrafa" : " garrafas");
 
 const ABREV = { "Adega superior":"Adega sup.", "Adega inferior":"Adega inf.", "Geladeira":"Geladeira", "Cava":"Cava" };
@@ -156,52 +161,91 @@ function status(w) {
 }
 
 async function carregar() {
+  const antes = bruto + origem;
+  let novo = null;
   try {
     const r = await fetch(DATA_URL + "?t=" + Date.now(), { cache:"no-store" });
     if (!r.ok) throw new Error(r.status);
-    D = await r.json(); origem = "online";
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify(D)); } catch (e) {}
+    novo = await r.text(); JSON.parse(novo);
+    origem = r.headers.get("x-adega-cache") ? "cache" : "online";
+    try { localStorage.setItem(CACHE_KEY, novo); } catch (e) {}
   } catch (e) {
-    try { D = JSON.parse(localStorage.getItem(CACHE_KEY)); origem = "cache"; } catch (e2) {}
+    try { novo = localStorage.getItem(CACHE_KEY); JSON.parse(novo); origem = "cache"; } catch (e2) { novo = null; }
   }
+  if (novo) { bruto = novo; D = JSON.parse(novo); }
   if (!D) { document.getElementById("app").innerHTML = '<p class="empty" style="margin-top:80px">Não foi possível abrir a adega. Verifique a conexão.</p>'; return; }
-  rota();
+  guardarFotos();
+  if (bruto + origem === antes) return; // nada mudou: não mexe na tela
+  if (antes) redesenhar(); else rota();
 }
 
+// Pede ao sw.js para guardar as fotos do estoque atual (e esquecer as que saíram)
+function guardarFotos() {
+  if (!("serviceWorker" in navigator)) return;
+  const lista = D.vinhos.flatMap((w) => [w.foto_frente, w.foto_verso]).filter(Boolean);
+  navigator.serviceWorker.ready.then((r) => r.active && r.active.postMessage({ tipo:"fotos", lista })).catch(() => {});
+}
+
+const vinhoDaRota = () => { const id = decodeURIComponent(location.hash.replace(/^#\/?/, "")); return id && D.vinhos.find((v) => v.id === id); };
+
 function rota() {
-  const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-  const w = id && D.vinhos.find((v) => v.id === id);
+  const w = vinhoDaRota();
   if (w) { lado = "frente"; ficha(w); } else adega();
   window.scrollTo(0, 0);
+}
+
+// Atualiza a tela sem perder a posição, o lado do rótulo nem a busca
+function redesenhar() {
+  const y = window.scrollY, w = vinhoDaRota();
+  if (w) ficha(w); else adega();
+  window.scrollTo(0, y);
 }
 
 function rotuloTipo(w, cls) {
   return `<div class="lab t-${esc(w.tipo)} ${cls || ""}"><div class="lp">${esc(w.produtor)}</div><div class="ln">${esc(w.nome)}</div><div class="ly">${esc(safraCurta(w))}</div><div class="rule"></div></div>`;
 }
 
-function adega() {
-  const ativos = D.vinhos.filter((w) => qtd(w) > 0);
-  const total = ativos.reduce((a, w) => a + qtd(w), 0);
-  const porTipo = TIPOS.map(([t, l, c]) => [t, l, c, ativos.filter((w) => w.tipo === t).reduce((a, w) => a + qtd(w), 0)]).filter((x) => x[3] > 0);
-  const q = busca.trim().toLowerCase();
-  const passa = (w) => (filtro === "todos" || w.tipo === filtro) && (nivelF === "todos" || w.nivel === nivelF) &&
-    (!q || [w.nome, w.produtor, w.uva, w.composicao, w.regiao, w.pais, w.harmonizacao, Object.keys(w.locais || {}).join(" ")].some((f) => String(f || "").toLowerCase().includes(q)));
+function passa(w) {
+  if (filtro !== "todos" && w.tipo !== filtro) return false;
+  if (nivelF !== "todos" && w.nivel !== nivelF) return false;
+  const q = semAcento(busca.trim());
+  const tipo = TIPOS.find(([t]) => t === w.tipo) || [];
+  return !q || [w.nome, w.produtor, w.uva, w.composicao, w.regiao, w.pais, w.harmonizacao, w.safra, w.tipo, tipo[1], Object.keys(w.locais || {}).join(" ")].some((f) => semAcento(f).includes(q));
+}
 
-  const prontos = ativos.filter((w) => passa(w)).map((w) => [w, status(w)]).filter(([, s]) => s && (s.k === "ponto" || s.k === "logo" || s.k === "passou"))
+const emEstoque = () => D.vinhos.filter((w) => qtd(w) > 0);
+const abrirAoTocar = (raiz) => raiz.querySelectorAll("[data-id]").forEach((el) => el.onclick = () => { location.hash = "/" + encodeURIComponent(el.dataset.id); });
+
+// Só "Pronto para beber" e "Prateleira": a busca não recria o campo onde se digita
+function htmlProntos() {
+  const ativos = emEstoque();
+  const prontos = ativos.filter(passa).map((w) => [w, status(w)]).filter(([, s]) => s && (s.k === "ponto" || s.k === "logo" || s.k === "passou"))
     .sort((a, b) => Number(a[0].guarda_ate) - Number(b[0].guarda_ate));
   const semJanela = ativos.filter((w) => !status(w)).length;
-  const lista = ativos.filter(passa);
-  const fora = D.vinhos.filter((w) => qtd(w) <= 0 && passa(w));
+  return (prontos.length
+    ? `<div class="ready">${prontos.slice(0, 6).map(([w, s]) => `<div class="rd ${s.k !== "ponto" ? "urg" : ""}" data-id="${esc(w.id)}"><div class="nm">${esc(w.nome)}</div><div class="st">${esc(safraCurta(w))} · ${esc(s.txt)}</div></div>`).join("")}</div>`
+    : `<p class="note">Nenhum vinho com janela de guarda definida neste filtro.</p>`)
+    + (semJanela ? `<p class="note">${semJanela} rótulos ainda sem janela de guarda — pesquisa em andamento.</p>` : "");
+}
 
-  let html = `<div class="hd"><div class="hd-in">
+function htmlLista() {
+  const lista = emEstoque().filter(passa);
+  return lista.length ? `<div class="grid">${lista.map(card).join("")}</div>` : `<p class="empty">Nenhum vinho encontrado.</p>`;
+}
+
+function adega() {
+  const ativos = emEstoque();
+  const total = ativos.reduce((a, w) => a + qtd(w), 0);
+  const porTipo = TIPOS.map(([t, l, c]) => [t, l, c, ativos.filter((w) => w.tipo === t).reduce((a, w) => a + qtd(w), 0)]).filter((x) => x[3] > 0);
+  const pill = (attr, v, on, txt, n, estilo) => `<button class="pill ${on ? "on" : ""}" data-${attr}="${v}"><span class="v" style="${estilo || ""}">${txt}${n == null ? "" : `<span class="n">${n}</span>`}</span></button>`;
+
+  let html = `${origem === "cache" ? `<div class="offline">Sem conexão · estoque de ${fmtData(D.atualizado)}</div>` : ""}<div class="hd"><div class="hd-in">
     <div class="top"><div><div class="sc">Reserva particular</div><div class="d title">Adega Marques Silva</div></div>
       <div><div class="d total">${total}</div><div class="sc" style="text-align:right">garrafas</div></div></div>
     <div class="bar">${porTipo.map(([, , c, n]) => `<div style="width:${(n / total * 100).toFixed(1)}%;background:${c}"></div>`).join("")}</div>
-    <div class="filters"><button class="pill ${filtro === "todos" ? "on" : ""}" data-f="todos">Todos<span class="n">${total}</span></button>
-      ${porTipo.map(([t, l, , n]) => `<button class="pill ${filtro === t ? "on" : ""}" data-f="${t}">${l}<span class="n">${n}</span></button>`).join("")}</div>
-    <div class="filters" style="margin-top:6px"><button class="pill ${nivelF === "todos" ? "on" : ""}" data-n="todos">Todas</button>${NIVEIS.map(([k, l, c]) => `<button class="pill ${nivelF === k ? "on" : ""}" data-n="${k}" style="${nivelF === k ? `background:${c};border-color:${c}` : `color:${c};border-color:${c}66`}">${l}<span class="n">${ativos.filter((w) => w.nivel === k).reduce((a, w) => a + qtd(w), 0)}</span></button>`).join("")}</div>
-  </div></div><div class="bd">`;
-
+  </div></div>
+  <div class="stick"><div class="filters">${pill("f", "todos", filtro === "todos", "Todos", total)}${porTipo.map(([t, l, , n]) => pill("f", t, filtro === t, l, n)).join("")}</div></div>
+  <div class="bd"><div class="filters">${pill("n", "todos", nivelF === "todos", "Todas")}${NIVEIS.map(([k, l, c]) => pill("n", k, nivelF === k, l, ativos.filter((w) => w.nivel === k).reduce((a, w) => a + qtd(w), 0), nivelF === k ? `background:${c};border-color:${c}` : `color:${c};border-color:${c}66`)).join("")}</div>`;
   const cap = D.locais_capacidade || {};
   const usados = {};
   ativos.forEach((w) => Object.entries(w.locais || {}).forEach(([k, n]) => { usados[k] = (usados[k] || 0) + Number(n); }));
@@ -212,34 +256,30 @@ function adega() {
       const pct = c ? Math.min(100, u / c * 100) : Math.min(100, u / Math.max(total, 1) * 100);
       return `<div class="r"><span>${esc(k)}</span><div class="b"><i class="${c && u > c ? "over" : ""}" style="width:${pct.toFixed(0)}%"></i></div><span class="n">${c ? u + " / " + c : u}</span></div>`;
     }).join("")}${semLocal ? `<div class="r"><span style="color:var(--muted)">Sem local</span><div></div><span class="n">${semLocal}</span></div>` : ""}</div>`;
-  html += `<div class="h">Pronto para beber</div>`;
-  html += prontos.length
-    ? `<div class="ready">${prontos.slice(0, 6).map(([w, s]) => `<div class="rd ${s.k !== "ponto" ? "urg" : ""}" data-id="${esc(w.id)}"><div class="nm">${esc(w.nome)}</div><div class="st">${esc(safraCurta(w))} · ${esc(s.txt)}</div></div>`).join("")}</div>`
-    : `<p class="note">Nenhum vinho com janela de guarda definida neste filtro.</p>`;
-  if (semJanela) html += `<p class="note">${semJanela} rótulos ainda sem janela de guarda — pesquisa em andamento.</p>`;
+  html += `<div class="h">Pronto para beber</div><div id="prontos">${htmlProntos()}</div>`;
+  html += `<div class="hrow"><div class="h">Prateleira</div><input class="search" id="busca" type="search" placeholder="buscar…" autocomplete="off" autocorrect="off" value="${esc(busca)}" /></div>`;
+  html += `<div id="lista">${htmlLista()}</div>`;
 
-  html += `<div class="hrow"><div class="h">Prateleira</div><input class="search" id="busca" placeholder="buscar…" value="${esc(busca)}" /></div>`;
-  html += lista.length ? `<div class="grid">${lista.map((w) => card(w, false)).join("")}</div>` : `<p class="empty">Nenhum vinho encontrado.</p>`;
-  if (fora.length) html += `<div class="h">Já degustados</div><div class="grid">${fora.map((w) => card(w, true)).join("")}</div>`;
-
-  html += `<div class="foot">${origem === "cache" ? "Sem conexão — mostrando a última versão salva.<br>" : ""}Atualizada em ${fmtData(D.atualizado)} · alterações pelo chat com o Claude.</div></div>`;
+  html += `<div class="foot">Atualizada em ${fmtData(D.atualizado)} · alterações pelo chat com o Claude.</div></div>`;
   const app = document.getElementById("app");
   app.innerHTML = html;
-  app.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { filtro = b.dataset.f; adega(); });
-  app.querySelectorAll("[data-n]").forEach((b) => b.onclick = () => { nivelF = b.dataset.n; adega(); });
-  app.querySelectorAll("[data-id]").forEach((el) => el.onclick = () => { location.hash = "/" + encodeURIComponent(el.dataset.id); });
-  const inp = document.getElementById("busca");
-  inp.oninput = (e) => { busca = e.target.value; const p = e.target.selectionStart; const y = window.scrollY; adega(); const n = document.getElementById("busca"); n.focus({ preventScroll:true }); n.setSelectionRange(p, p); window.scrollTo(0, y); };
+  app.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { filtro = b.dataset.f; redesenhar(); });
+  app.querySelectorAll("[data-n]").forEach((b) => b.onclick = () => { nivelF = b.dataset.n; redesenhar(); });
+  abrirAoTocar(app);
+  document.getElementById("busca").oninput = (e) => {
+    busca = e.target.value;
+    for (const [id, f] of [["prontos", htmlProntos], ["lista", htmlLista]]) { const el = document.getElementById(id); el.innerHTML = f(); abrirAoTocar(el); }
+  };
 }
 
-function card(w, gone) {
+function card(w) {
   const s = status(w);
   const img = w.foto_frente ? `<div class="lab t-${esc(w.tipo)}"><img src="${esc(w.foto_frente)}" alt="" loading="lazy" /></div>` : rotuloTipo(w);
-  return `<div class="card ${gone ? "gone" : ""}" data-id="${esc(w.id)}" style="position:relative">
-    ${s && !gone ? `<span class="dotst" style="background:${s.cor}" title="${esc(s.txt)}"></span>` : ""}
+  return `<div class="card" data-id="${esc(w.id)}" style="position:relative">
+    ${s ? `<span class="dotst" style="background:${s.cor}" title="${esc(s.txt)}"></span>` : ""}
     ${img}
     <div class="cap"><div class="nm">${esc(w.nome)}</div><div class="mt">${esc(w.produtor)} · ${esc(safraCurta(w))}</div>${nivelInfo(w) ? `<div class="tag" style="color:${nivelInfo(w)[2]}">${nivelInfo(w)[1]}</div>` : ""}
-    <div class="row"><span>${esc(locCurto(w))}</span><span class="q">${gone ? "esgotado" : plural(qtd(w))}</span></div></div></div>`;
+    <div class="row"><span>${esc(locCurto(w))}</span><span class="q">${plural(qtd(w))}</span></div></div></div>`;
 }
 
 function campo(lb, v) { return v ? `<div class="lb">${lb}</div><p class="tx">${esc(v)}</p>` : ""; }
@@ -268,7 +308,7 @@ function ficha(w) {
       ${w.foto_frente && w.foto_verso ? `<button class="flip" id="virar">${lado === "frente" ? "ver contrarrótulo" : "ver rótulo"}</button>` : ""}
     </div>
     <div class="fb">
-      <div class="f-prod sc">${esc([w.produtor, paisBase(w)].filter(Boolean).join(" · "))}</div>
+      <div class="f-prod sc">${esc([w.produtor, w.pais].filter(Boolean).join(" · "))}</div>
       <div class="f-name">${esc(w.nome)}</div>
       <div class="f-sub">${esc([safraCurta(w), tipoNome, plural(qtd(w))].filter(Boolean).join(" · "))}</div>
       ${locLongo(w) ? `<div class="f-sub" style="font-size:14px;margin-top:2px">${esc(locLongo(w))}</div>` : ""}
@@ -281,7 +321,7 @@ function ficha(w) {
       ${!ehSafra(w.safra) && w.safra ? campo("Safra", w.safra) : ""}
       ${campo("Nota de degustação", w.nota)}
       ${hist.length ? `<div class="lb">Garrafas abertas</div><ul class="hist">${hist.map((h) => `<li>${fmtData(h.data)}${h.nota ? " — <i>" + esc(h.nota) + "</i>" : ""}</li>`).join("")}</ul>` : ""}
-      ${(w.valor || w.local) ? `<div class="g2"><div>${campo("Valor pago", w.valor ? "R$ " + w.valor : "")}</div><div>${campo("Onde comprou", w.local)}</div></div>` : ""}
+      ${(w.valor || w.comprado_em) ? `<div class="g2"><div>${campo("Valor pago", w.valor ? "R$ " + w.valor : "")}</div><div>${campo("Onde comprou", w.comprado_em)}</div></div>` : ""}
       ${w.certeza ? `<div style="margin-top:20px"><span class="badge b-${esc(w.certeza)}">${CERT[w.certeza] || ""}</span></div>` : ""}
       ${w.fontes ? `<div class="src">Fontes: ${esc(w.fontes)}</div>` : ""}
       ${hs.length ? `<div class="src">Harmonizações: ${w.harmonizacao_fonte ? "sugestão do " + esc(w.harmonizacao_fonte) : "sugestão do Claude"}.</div>` : ""}
@@ -297,6 +337,9 @@ function fmtData(s) { const m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})/
 
 window.addEventListener("hashchange", rota);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && D) carregar(); });
+window.addEventListener("online", carregar);
+window.addEventListener("offline", carregar);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).catch(() => {});
 carregar();
 </script>
 </body>
