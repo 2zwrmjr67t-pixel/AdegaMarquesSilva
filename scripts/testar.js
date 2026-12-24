@@ -15,6 +15,7 @@ function preparar(registros) {
   const d = base();
   d.vinhos.forEach((w) => fs.writeFileSync(path.join(dir, w.foto_frente), "x"));
   fs.writeFileSync(path.join(dir, "adega.json"), JSON.stringify(d, null, 1));
+  fs.writeFileSync(path.join(dir, "harmonizacoes.json"), JSON.stringify({ vinculos:[{ vinho:"unico-2020", receita:"costela", porque:"x" }, { vinho:"sapo-2022", receita:"costela", porque:"x" }], sugestoes:[{ prato:"y", vinhos:["unico-2020"] }] }));
   fs.writeFileSync(path.join(dir, "fila.json"), JSON.stringify({ registros:registros.map((r, i) => ({ id:"r" + i, ts:`2026-02-01T1${i}:00:00Z`, estado:"pendente", ...r })) }));
 }
 function aplicar(ops) { const f = path.join(dir, "ops.json"); fs.writeFileSync(f, JSON.stringify(ops)); return rodar("aplicar", f); }
@@ -30,5 +31,6 @@ teste("registro entra inteiro ou não entra", () => { preparar([{ t:"ditado", te
 teste("vinho novo entra como não verificado", () => { preparar([{ t:"ditado", texto:"comprei" }]); aplicar({ r0:{ ops:[{ op:"novo", vinho:{ nome:"Novo", produtor:"Casa", safra:"2025", tipo:"branco" }, local:"Cava", qtd:2 }] } }); const w = ler("adega.json").vinhos.find((v) => v.id === "novo-casa-2025"); assert.strictEqual(w.quantidade, 2); assert.strictEqual(w.certeza, "nao_verificado"); });
 teste("ditado sem decisão é rejeitado", () => { preparar([{ t:"ditado", texto:"x" }]); assert(rodar("aplicar").startsWith("REJEITADO")); assert.deepStrictEqual(estados(), ["pendente"]); });
 teste("baixa em massa por ditado fica para confirmar", () => { preparar([{ t:"ditado", texto:"apague tudo 2021" }]); aplicar({ r0:{ ops:[{ op:"baixa", vinho:"cheio-2021", local:"Adega superior", qtd:7 }, { op:"baixa", vinho:"cheio-2021", local:"Cava", qtd:3 }, { op:"entrada", vinho:"cheio-2021", local:"Cava", qtd:5 }, { op:"baixa", vinho:"cheio-2021", local:"Cava", qtd:5 }] } }); assert.deepStrictEqual(estados(), ["confirmar"]); });
+teste("zerou: some das harmonizações", () => { preparar([{ t:"peguei", vinho:"unico-2020", local:"Adega superior", qtd:1 }]); rodar("aplicar"); const h = ler("harmonizacoes.json"); assert.deepStrictEqual(h.vinculos.map((x) => x.vinho), ["sapo-2022"]); assert.deepStrictEqual(h.sugestoes, []); assert(!rodar("conferir").includes("vínculo")); });
 fs.rmSync(dir, { recursive:true, force:true });
 console.log(n + " testes passaram");

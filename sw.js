@@ -5,6 +5,7 @@ const PREFIXO = "adega-", CACHE = PREFIXO + "v1", ESPERA = 3000;
 const BASE = new URL("./", self.location).href;
 const CODIGO = ["cripto.js", "registro.js", "painel.js"];
 const PAGINA = BASE + "index.html", ESTOQUE = BASE + "adega.json";
+const VINCULOS = BASE + "harmonizacoes.json", RECEITAS = new URL("../PobreMaria/receitas.js", BASE).href;
 
 self.addEventListener("install", (e) => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
@@ -56,6 +57,7 @@ async function guardadaPrimeiro(e, confere) {
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET") return;
+  if (u.href === VINCULOS || u.href === RECEITAS) return e.respondWith(redePrimeiro(e, u.href));
   if (/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return e.respondWith(guardadaPrimeiro(e, false));
   if (!u.href.startsWith(BASE)) return;
   const cam = (u.origin + u.pathname).slice(BASE.length);

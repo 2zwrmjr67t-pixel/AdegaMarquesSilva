@@ -1,0 +1,119 @@
+{
+ "vinculos": [
+  {
+   "vinho": "maragato-cuvee-lote-iv-familia-bebber-maragato-nv",
+   "receita": "costela",
+   "porque": "Estrutura e tanino para muita gordura e cozimento longo."
+  },
+  {
+   "vinho": "d-v-catena-cabernet-malbec-catena-zapata-2025",
+   "receita": "costela",
+   "porque": "O tanino do Cabernet limpa a gordura."
+  },
+  {
+   "vinho": "pulenta-estate-red-blend-v-pulenta-estate-2022",
+   "receita": "costela",
+   "porque": "Corpo e álcool à altura da peça."
+  },
+  {
+   "vinho": "malbec-argentino-catena-zapata-2021",
+   "receita": "costela",
+   "porque": "Fruta madura e madeira acompanham a crosta."
+  },
+  {
+   "vinho": "d-v-catena-tinto-historico-catena-zapata-2024",
+   "receita": "costela",
+   "porque": "Médio corpo, não cansa num assado longo."
+  },
+  {
+   "vinho": "sapo-de-otro-pozo-mosquita-muerta-2022",
+   "receita": "costela",
+   "porque": "Blend com Syrah, conversa com a fumaça."
+  },
+  {
+   "vinho": "sapo-de-otro-pozo-mosquita-muerta-2024",
+   "receita": "costela",
+   "porque": "Para o domingo sem abrir rótulo de guarda."
+  },
+  {
+   "vinho": "el-enemigo-cabernet-franc-el-enemigo-2022",
+   "receita": "lasanha",
+   "porque": "Acidez e toque herbal cortam o béchamel."
+  },
+  {
+   "vinho": "cabernet-franc-reserva-rarita-do-vale-2022",
+   "receita": "lasanha",
+   "porque": "Corpo médio, não atropela o ragù."
+  },
+  {
+   "vinho": "cordero-con-piel-de-lobo-mosquita-muerta-2025",
+   "receita": "lasanha",
+   "porque": "Fruta e leveza para a lasanha do dia a dia."
+  },
+  {
+   "vinho": "sapo-de-otro-pozo-mosquita-muerta-2024",
+   "receita": "lasanha",
+   "porque": "Fruta e corpo para o ragù com tutano."
+  },
+  {
+   "vinho": "alvarinho-barricado-hermann-2024",
+   "receita": "polvo",
+   "porque": "Acidez para o limão, madeira para a brasa."
+  },
+  {
+   "vinho": "extra-brut-metodo-tradicional-valmarino-churchill-2023",
+   "receita": "polvo",
+   "porque": "Borbulha e secura limpam o azeite."
+  },
+  {
+   "vinho": "bakar-chardonnay-bodega-iribarrem-2022",
+   "receita": "polvo",
+   "porque": "Textura para a páprica defumada."
+  },
+  {
+   "vinho": "maria-magdalena-la-legitima-by-judas-2024",
+   "receita": "polvo",
+   "porque": "A barrica acompanha a crosta grelhada."
+  },
+  {
+   "vinho": "perro-callejero-blend-de-malbec-mosquita-muerta-2024",
+   "receita": "pao-hamburguer",
+   "porque": "Jovem e frutado, à altura do hambúrguer na parrilla."
+  },
+  {
+   "vinho": "cordero-con-piel-de-lobo-mosquita-muerta-2024",
+   "receita": "pao-hamburguer",
+   "porque": "Leve e macio, sem brigar com os molhos."
+  }
+ ],
+ "sugestoes": [
+  {
+   "prato": "Carré de cordeiro na brasa com ervas",
+   "vinhos": [
+    "valmarino-xxv-valmarino-2020",
+    "valmarino-xxvii-valmarino-2022",
+    "gran-enemigo-gualtallary-single-vineyard-el-enemigo-2018",
+    "angelica-zapata-cabernet-franc-alta-catena-zapata-2020"
+   ]
+  },
+  {
+   "prato": "Frango ou peixe branco com molho cremoso",
+   "vinhos": [
+    "chardonnay-gran-reserva-rarita-do-vale-2022",
+    "schweigen-calcaire-blanc-julg-2022"
+   ]
+  },
+  {
+   "prato": "Lombo de porco com maçã",
+   "vinhos": [
+    "riesling-vom-buntsandstein-wolf-birkweiler-2024"
+   ]
+  },
+  {
+   "prato": "Pastel ou bolinho de bacalhau",
+   "vinhos": [
+    "la-jovem-brut-la"
+   ]
+  }
+ ]
+}

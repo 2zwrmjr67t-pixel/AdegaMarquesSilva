@@ -122,6 +122,10 @@
   .gend { position:absolute; top:0; bottom:0; border-radius:0 4px 4px 0; background:var(--terra); }
   .gnow { position:absolute; top:-5px; width:2px; height:18px; background:var(--ink); }
   .glab { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-top:7px; }
+  .pm { margin-top:22px; }
+  .pm a, .pm p { display:block; text-decoration:none; color:inherit; margin:0; padding:10px 0; min-height:44px; border-bottom:0.5px solid var(--line); }
+  .pm b { display:block; font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:20px; line-height:1.15; color:var(--wine); }
+  .pm span { display:block; font-size:14px; color:var(--soft); }
   .pair { background:rgba(176,104,63,.07); border-top:0.5px solid var(--terra); border-bottom:0.5px solid var(--terra); padding:12px 6px 14px; margin-top:22px; }
   .pair .lb { margin-top:0; color:var(--terra); }
   .pair ul { margin:4px 0 0; padding:0; list-style:none; }
@@ -182,6 +186,26 @@ function status(w) {
   if (ANO > ate) return { k:"passou", txt:"passou da janela (" + ate + ")", cor:"var(--terra)" };
   if (ate - ANO <= 1) return { k:"logo", txt:"beber logo · até " + ate, cor:"var(--terra)" };
   return { k:"ponto", txt:"no ponto · até " + ate, cor:"var(--olive)" };
+}
+
+// Vínculos vinho–receita (harmonizacoes.json) e títulos lidos do Pobre Maria, sem copiar receita
+const POBRE = "../PobreMaria/";
+let H = null, RECEITAS = {};
+async function carregarReceitas() {
+  try {
+    const [h, js] = await Promise.all(["harmonizacoes.json", POBRE + "receitas.js"].map(async (u) => { const r = await fetch(u, { cache:"no-store" }); if (!r.ok) throw new Error(r.status); return r.text(); }));
+    H = JSON.parse(h);
+    RECEITAS = Object.fromEntries(new Function(js + ";return R")().map((r) => [r.id, r.titulo]));
+  } catch (e) { return; }
+  if (D && vinhoDaRota()) redesenhar();
+}
+
+function doPobreMaria(w) {
+  if (!H) return "";
+  const v = H.vinculos.filter((x) => x.vinho === w.id && RECEITAS[x.receita]);
+  const s = v.length ? [] : H.sugestoes.filter((x) => x.vinhos.includes(w.id));
+  if (!v.length && !s.length) return "";
+  return `<div class="pm"><div class="lb">No Pobre Maria</div>${v.map((x) => `<a href="${POBRE}#r/${encodeURIComponent(x.receita)}"><b>${esc(RECEITAS[x.receita])} ›</b><span>${esc(x.porque)}</span></a>`).join("")}${s.map((x) => `<p><b>${esc(x.prato)}</b><span>[Sugestão – ainda não está no Pobre Maria]</span></p>`).join("")}</div>`;
 }
 
 async function carregar() {
@@ -359,6 +383,7 @@ function ficha(w) {
       ${AdegaRegistro.pendentes(w.id) ? `<p class="note" style="text-align:center;color:var(--terra)">${plural(AdegaRegistro.pendentes(w.id))} pendente de baixa</p>` : ""}
       ${janela(w)}
       ${hs.length ? `<div class="pair"><div class="lb">Vai bem com</div><ul>${hs.map((h) => `<li>${esc(h.charAt(0).toUpperCase() + h.slice(1))}</li>`).join("")}</ul></div>` : ""}
+      ${doPobreMaria(w)}
       ${campo("Uvas", w.composicao || w.uva)}
       ${campo("Origem", [w.regiao, w.pais].filter(Boolean).join(" · "))}
       <div class="g2"><div>${campo("Amadurecimento", w.amadurecimento)}</div><div>${campo("Teor alcoólico", w.abv)}</div></div>
@@ -387,9 +412,11 @@ async function sincronizar() {
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && D) { carregar(); sincronizar(); } });
 window.addEventListener("online", carregar);
+window.addEventListener("online", carregarReceitas);
 window.addEventListener("online", sincronizar);
 window.addEventListener("offline", carregar);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).catch(() => {});
+carregarReceitas();
 carregar().then(() => { AdegaRegistro.iniciar(aoMudarRegistro); sincronizar(); });
 </script>
 </body>

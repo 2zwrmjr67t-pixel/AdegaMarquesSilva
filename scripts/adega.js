@@ -18,6 +18,18 @@ const semAcento = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036
 const hoje = (ts) => new Intl.DateTimeFormat("en-CA", { timeZone:"America/Sao_Paulo" }).format(ts ? new Date(ts) : new Date());
 const inteiro = (n) => Number.isInteger(n) && n >= 1 && n <= 24;
 
+const harmon = () => fs.existsSync(arq("harmonizacoes.json")) ? ler("harmonizacoes.json") : { vinculos:[], sugestoes:[] };
+const vinculados = () => { const h = harmon(); return [...h.vinculos.map((x) => x.vinho), ...h.sugestoes.flatMap((x) => x.vinhos)]; };
+
+// Vinho que saiu some também das harmonizações
+function desvincular(d) {
+  if (!fs.existsSync(arq("harmonizacoes.json"))) return;
+  const h = harmon(), ids = new Set(d.vinhos.map((w) => w.id));
+  h.vinculos = h.vinculos.filter((x) => ids.has(x.vinho));
+  h.sugestoes = h.sugestoes.map((x) => ({ ...x, vinhos:x.vinhos.filter((v) => ids.has(v)) })).filter((x) => x.vinhos.length);
+  fs.writeFileSync(arq("harmonizacoes.json"), JSON.stringify(h, null, 1) + "\n");
+}
+
 class Recusa extends Error {}
 const recusar = (m) => { throw new Recusa(m); };
 
@@ -34,6 +46,7 @@ function problemas(d) {
     for (const [l, n] of Object.entries(w.locais)) if (!LOCAIS.includes(l) || !(Number.isInteger(n) && n > 0)) p.push(`local inválido em ${w.id}: ${l}`);
     for (const f of [w.foto_frente, w.foto_verso]) if (f && !fs.existsSync(arq(f))) p.push(`foto faltando: ${f}`);
   }
+  for (const v of vinculados()) if (!ids.has(v)) p.push(`vínculo de vinho que saiu: ${v}`);
   for (const h of d.historico) if (!ids.has(h.id)) p.push(`histórico de vinho que saiu: ${h.id}`);
   for (const [l, c] of Object.entries(d.locais_capacidade)) if (usados(d, l) > c) p.push(`${l} acima da capacidade: ${usados(d, l)}/${c}`);
   return p;
@@ -120,6 +133,7 @@ function expurgar(d) {
 }
 
 const gravar = (d, fila) => {
+  desvincular(d);
   for (const f of apagar) fs.rmSync(arq(f), { force:true });
   fs.writeFileSync(arq("adega.json"), JSON.stringify(d, null, 1));
   if (fila) fs.writeFileSync(arq("fila.json"), JSON.stringify(fila, null, 1) + "\n");
@@ -160,7 +174,7 @@ function aplicar(arquivoOps) {
   }
   const sairam = expurgar(d);
   if (feitos.length) d.atualizado = hoje();
-  const erros = problemas(d);
+  const erros = problemas(d).filter((e) => !(e.startsWith("vínculo de vinho") && sairam.some((id) => e.endsWith(id))));
   if (erros.length) { console.log("REJEITADO (nada gravado no estoque):\n- " + erros.join("\n- ")); process.exit(1); }
   gravar(d, fila);
   console.log(`Aplicados: ${feitos.length}. Saíram do estoque: ${sairam.join(", ") || "nenhum"}. A confirmar: ${confirmar.join(" | ") || "nenhum"}.`);
