@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23",
+ "atualizado": "2026-12-24",
  "nota_harmonizacao": "[Sugestão] Harmonizações propostas pelo Claude com base no estilo de cada vinho",
  "vinhos": [
   {
@@ -216,34 +216,6 @@
    },
    "harmonizacao_fonte": "",
    "nivel": "topo"
-  },
-  {
-   "id": "sottano-reserva-de-familia-18m-sottano-2024",
-   "nome": "Sottano Reserva de Família 18M",
-   "produtor": "Sottano",
-   "safra": "2024",
-   "uva": "Malbec",
-   "regiao": "Mendoza (vinhedos a 1.250 m, solo aluvial pedregoso e calcário)",
-   "pais": "Argentina",
-   "tipo": "tinto",
-   "quantidade": 0,
-   "valor": "",
-   "comprado_em": "",
-   "harmonizacao": "Ancho e bife de chorizo; costela de chão; queijos curados",
-   "nota": "Añejado 18 meses em barricas de roble",
-   "abv": "13,8%",
-   "composicao": "100% Malbec",
-   "amadurecimento": "18 meses em barricas de carvalho francês de 1º, 2º e 3º uso",
-   "fontes": "[Verificado — rótulo e contrarrótulo] 100% Malbec, 18 meses em carvalho francês de 1º/2º/3º uso, 1.250 m, ABV 13,8%. A informação anterior (30% carvalho americano) era de outra safra e foi corrigida",
-   "certeza": "verificado",
-   "foto_frente": "fotos/sottano-reserva-de-familia-18m-sottano-2024-frente.jpg",
-   "foto_verso": "fotos/sottano-reserva-de-familia-18m-sottano-2024-verso.jpg",
-   "guarda_de": 2026,
-   "guarda_ate": 2032,
-   "guarda_fonte": "[Inferência] crítica deu 'agora até 2032' à safra 2019 (vinofino.co.nz); estilo semelhante",
-   "locais": {},
-   "harmonizacao_fonte": "",
-   "nivel": "mesa"
   },
   {
    "id": "gran-enemigo-gualtallary-single-vineyard-el-enemigo-2018",
@@ -775,11 +747,6 @@
   {
    "id": "d-v-catena-cabernet-malbec-catena-zapata-2025",
    "data": "2026-11-20",
-   "nota": "consumida (estava na geladeira)"
-  },
-  {
-   "id": "sottano-reserva-de-familia-18m-sottano-2024",
-   "data": "2026-12-23",
    "nota": "consumida (estava na geladeira)"
   }
  ],

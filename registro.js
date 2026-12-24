@@ -102,7 +102,7 @@
   function rotuloEstado(i) {
     if (i.estado === "cancelando") return "cancelando";
     if (i.estado === "tarde") return "já tinha sido aplicado; dite a correção";
-    if (i.estado === "confirmar") return "precisa confirmar" + (i.motivo ? ": " + i.motivo : "");
+    if (i.estado === "confirmar") return "precisa confirmar" + (i.motivo ? ": " + i.motivo : "") + " · desfaça e registre de novo com o detalhe";
     if (i.estado === "expirado") return "não chegou; registre de novo";
     if (i.estado === "recebido") return "pendente · recebido";
     if (i.ntfy || i.reserva) return "pendente · enviado";
