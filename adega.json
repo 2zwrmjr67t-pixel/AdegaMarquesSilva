@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22",
+ "atualizado": "2026-12-23",
  "nota_harmonizacao": "[Sugestão] Harmonizações propostas pelo Claude com base no estilo de cada vinho",
  "vinhos": [
   {
@@ -226,7 +226,7 @@
    "regiao": "Mendoza (vinhedos a 1.250 m, solo aluvial pedregoso e calcário)",
    "pais": "Argentina",
    "tipo": "tinto",
-   "quantidade": 1,
+   "quantidade": 0,
    "valor": "",
    "comprado_em": "",
    "harmonizacao": "Ancho e bife de chorizo; costela de chão; queijos curados",
@@ -241,9 +241,7 @@
    "guarda_de": 2026,
    "guarda_ate": 2032,
    "guarda_fonte": "[Inferência] crítica deu 'agora até 2032' à safra 2019 (vinofino.co.nz); estilo semelhante",
-   "locais": {
-    "Geladeira": 1
-   },
+   "locais": {},
    "harmonizacao_fonte": "",
    "nivel": "mesa"
   },
@@ -777,6 +775,11 @@
   {
    "id": "d-v-catena-cabernet-malbec-catena-zapata-2025",
    "data": "2026-11-20",
+   "nota": "consumida (estava na geladeira)"
+  },
+  {
+   "id": "sottano-reserva-de-familia-18m-sottano-2024",
+   "data": "2026-12-23",
    "nota": "consumida (estava na geladeira)"
   }
  ],
