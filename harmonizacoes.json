@@ -115,5 +115,26 @@
     "la-jovem-brut-la"
    ]
   }
- ]
+ ],
+ "sem_vinculo": [],
+ "receitas_vistas": {
+  "cuca-goiabada": "e850d65e5457",
+  "cinnamon-roll": "1797006ef6d4",
+  "medialunas": "c5a06909aae9",
+  "conitos": "d5726b1f9ded",
+  "torta-frutas": "692f5cba96aa",
+  "crumble": "4d9a8c8972ed",
+  "petit-gateau": "23ba88b43d14",
+  "creme-brulee": "7f6854a0eae9",
+  "polvo": "3122e08dd8ea",
+  "cuca-banana": "77f3b63d7816",
+  "pao-brioche": "87995fefaec4",
+  "chimichurri": "8a5d1cf1835e",
+  "lasanha": "35b6fc595ef3",
+  "brownie": "a4e46ad098c1",
+  "costela": "3253fe054e77",
+  "pao-parrillero": "759ee259edc0",
+  "pao-leite": "3288caf6e95c",
+  "pao-hamburguer": "f60c930460f0"
+ }
 }

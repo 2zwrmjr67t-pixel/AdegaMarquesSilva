@@ -32,5 +32,19 @@ teste("vinho novo entra como não verificado", () => { preparar([{ t:"ditado", t
 teste("ditado sem decisão é rejeitado", () => { preparar([{ t:"ditado", texto:"x" }]); assert(rodar("aplicar").startsWith("REJEITADO")); assert.deepStrictEqual(estados(), ["pendente"]); });
 teste("baixa em massa por ditado fica para confirmar", () => { preparar([{ t:"ditado", texto:"apague tudo 2021" }]); aplicar({ r0:{ ops:[{ op:"baixa", vinho:"cheio-2021", local:"Adega superior", qtd:7 }, { op:"baixa", vinho:"cheio-2021", local:"Cava", qtd:3 }, { op:"entrada", vinho:"cheio-2021", local:"Cava", qtd:5 }, { op:"baixa", vinho:"cheio-2021", local:"Cava", qtd:5 }] } }); assert.deepStrictEqual(estados(), ["confirmar"]); });
 teste("zerou: some das harmonizações", () => { preparar([{ t:"peguei", vinho:"unico-2020", local:"Adega superior", qtd:1 }]); rodar("aplicar"); const h = ler("harmonizacoes.json"); assert.deepStrictEqual(h.vinculos.map((x) => x.vinho), ["sapo-2022"]); assert.deepStrictEqual(h.sugestoes, []); assert(!rodar("conferir").includes("vínculo")); });
+// Organismo vivo: vinho novo, receita nova ou alterada, proposta e aprovação
+const receitas = (extra) => { const f = path.join(dir, "receitas.js"); fs.writeFileSync(f, "const R=" + JSON.stringify([{ id:"costela", titulo:"Costela", cat:"parrilla", desc:"d", etapas:[{ ing:[["Costela", "1"]] }] }, ...extra])); return f; };
+const propor = (f, p) => { const a = path.join(dir, "proposta.json"); fs.writeFileSync(a, JSON.stringify(p)); return rodar("propor", f, a); };
+const links = () => ler("harmonizacoes.json").vinculos.map((x) => x.vinho + ">" + x.receita);
+teste("vinho novo e receita nova são detectados, e só valem depois de aprovados", () => {
+  preparar([]); const f = receitas([]);
+  const n1 = JSON.parse(rodar("novidades", f)); assert.deepStrictEqual(n1.vinhos_novos.map((w) => w.id), ["sapo-2024", "cheio-2021"]); assert.strictEqual(n1.receitas[0].situacao, "nova");
+  propor(f, { vinculos:[{ vinho:"sapo-2024", receita:"costela", porque:"gordura" }], sem_vinculo:["cheio-2021"] });
+  assert.strictEqual(rodar("novidades", f).trim(), "{}"); assert(!links().includes("sapo-2024>costela"));
+  rodar("aprovar"); assert(links().includes("sapo-2024>costela")); assert.strictEqual(rodar("novidades", f).trim(), "{}");
+});
+teste("receita alterada volta a ser avaliada", () => { const f = receitas([]); fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace('"desc":"d"', '"desc":"outra"')); assert.strictEqual(JSON.parse(rodar("novidades", f)).receitas[0].situacao, "alterada"); });
+teste("proposta com id inventado é rejeitada", () => { assert(propor(receitas([]), { vinculos:[{ vinho:"nao-existe", receita:"costela", porque:"x" }] }).startsWith("REJEITADO")); });
+teste("zerado sai também da proposta", () => { preparar([{ t:"peguei", vinho:"unico-2020", local:"Adega superior", qtd:1 }]); const h = ler("harmonizacoes.json"); h.propostas = { vinculos:[{ vinho:"unico-2020", receita:"costela", porque:"x" }], sugestoes:[], sem_vinculo:["unico-2020"], receitas:{} }; fs.writeFileSync(path.join(dir, "harmonizacoes.json"), JSON.stringify(h)); rodar("aplicar"); assert.deepStrictEqual(ler("harmonizacoes.json").propostas.vinculos, []); assert.deepStrictEqual(ler("harmonizacoes.json").propostas.sem_vinculo, []); });
 fs.rmSync(dir, { recursive:true, force:true });
 console.log(n + " testes passaram");
