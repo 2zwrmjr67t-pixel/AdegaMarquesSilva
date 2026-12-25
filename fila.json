@@ -1,3 +1,13 @@
 {
- "registros": []
+ "registros": [
+  {
+   "id": "25fc51e474d906baa0cfa43e",
+   "t": "peguei",
+   "ts": "2026-12-25T11:45:44.033Z",
+   "vinho": "maria-magdalena-la-legitima-by-judas-2024",
+   "local": "Adega inferior",
+   "qtd": 1,
+   "estado": "pendente"
+  }
+ ]
 }
