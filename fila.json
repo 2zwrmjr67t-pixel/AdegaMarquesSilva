@@ -7,7 +7,14 @@
    "vinho": "maria-magdalena-la-legitima-by-judas-2024",
    "local": "Adega inferior",
    "qtd": 1,
-   "estado": "pendente"
+   "estado": "cancelado"
+  },
+  {
+   "id": "2ae4609e8d7459dc9d4ac3cd",
+   "t": "cancelar",
+   "ts": "2026-12-25T18:26:34.746Z",
+   "ref": "25fc51e474d906baa0cfa43e",
+   "estado": "aplicado"
   }
  ]
 }
