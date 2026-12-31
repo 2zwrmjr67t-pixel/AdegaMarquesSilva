@@ -129,5 +129,17 @@
   "pao-parrillero": "759ee259edc0",
   "pao-leite": "3288caf6e95c",
   "pao-hamburguer": "f60c930460f0"
+ },
+ "propostas": {
+  "vinculos": [
+   {
+    "vinho": "d-v-catena-malbec-malbec-catena-zapata-2024",
+    "receita": "costela",
+    "porque": "Concentração do Malbec acompanha a gordura e o tempo de fogo."
+   }
+  ],
+  "sugestoes": [],
+  "sem_vinculo": [],
+  "receitas": {}
  }
 }

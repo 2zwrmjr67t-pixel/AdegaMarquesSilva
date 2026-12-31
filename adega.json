@@ -672,6 +672,36 @@
    },
    "harmonizacao_fonte": "",
    "nivel": "mesa"
+  },
+  {
+   "id": "d-v-catena-malbec-malbec-catena-zapata-2024",
+   "nome": "D.V. Catena Malbec-Malbec",
+   "produtor": "Catena Zapata",
+   "safra": "2024",
+   "uva": "Malbec",
+   "regiao": "Lunlunta + Agrelo, Mendoza",
+   "pais": "Argentina",
+   "tipo": "tinto",
+   "quantidade": 1,
+   "valor": "",
+   "comprado_em": "",
+   "harmonizacao": "Bife de chorizo e vazio na parrilla; costela; queijos curados",
+   "nota": "",
+   "abv": "13,7%",
+   "composicao": "Malbec do Vinhedo Angélica (Lunlunta, 860 m) + Malbec do Vinhedo La Pirámide (Agrelo, 940 m)",
+   "amadurecimento": "",
+   "fontes": "[Verificado — rótulo e contrarrótulo] vinhedos, altitudes, ABV 13,7%",
+   "certeza": "verificado",
+   "foto_frente": "fotos/d-v-catena-malbec-malbec-catena-zapata-2024-frente.jpg",
+   "foto_verso": "fotos/d-v-catena-malbec-malbec-catena-zapata-2024-verso.jpg",
+   "guarda_de": 2026,
+   "guarda_ate": 2032,
+   "guarda_fonte": "[Inferência] base no perfil da linha D.V. Catena",
+   "locais": {
+    "Adega inferior": 1
+   },
+   "harmonizacao_fonte": "",
+   "nivel": "mesa"
   }
  ],
  "historico": [
