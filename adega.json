@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24",
+ "atualizado": "2026-12-31",
  "nota_harmonizacao": "[Sugestão] Harmonizações propostas pelo Claude com base no estilo de cada vinho",
  "vinhos": [
   {
@@ -379,7 +379,7 @@
    "regiao": "Luján de Cuyo (Perdriel, Agrelo, Barrancas), Mendoza",
    "pais": "Argentina",
    "tipo": "tinto",
-   "quantidade": 3,
+   "quantidade": 2,
    "valor": "",
    "comprado_em": "",
    "harmonizacao": "Choripán e linguiça; empanadas; massas ao sugo — vinho de dia a dia",
@@ -395,7 +395,6 @@
    "guarda_ate": 2029,
    "guarda_fonte": "[Inferência] Malbec jovem de linha de entrada",
    "locais": {
-    "Geladeira": 1,
     "Cava": 2
    },
    "harmonizacao_fonte": "",
@@ -493,35 +492,6 @@
    "nivel": "descompromissado"
   },
   {
-   "id": "la-jovem-brut-la",
-   "nome": "LA Jovem Brut",
-   "produtor": "Luiz Argenta",
-   "safra": "NV",
-   "uva": "",
-   "regiao": "Altos Montes, Flores da Cunha, RS",
-   "pais": "Brasil",
-   "tipo": "espumante",
-   "quantidade": 1,
-   "valor": "",
-   "comprado_em": "",
-   "harmonizacao": "Aperitivo; frituras (pastel, bolinho de bacalhau); sushi",
-   "nota": "Método Clássico · Vinho Espumante Natural Branco Brut · 12,5% vol",
-   "abv": "12,5%",
-   "fontes": "[Verificado — rótulo e contrarrótulo] Luiz Argenta Vinhos Finos, Flores da Cunha (Altos Montes), Brut método clássico, 12 meses de maturação, 12,5%. Corrige a região anterior (Serra do Sudeste), que era inferência errada",
-   "certeza": "verificado",
-   "foto_frente": "fotos/la-jovem-brut-la-frente.jpg",
-   "foto_verso": "fotos/la-jovem-brut-la-verso.jpg",
-   "guarda_de": 2025,
-   "guarda_ate": 2027,
-   "guarda_fonte": "[Inferência] espumante jovem, para beber em até 2 anos",
-   "locais": {
-    "Geladeira": 1
-   },
-   "harmonizacao_fonte": "",
-   "nivel": "descompromissado",
-   "amadurecimento": "Método clássico · 12 meses de maturação"
-  },
-  {
    "nome": "Alvarinho Barricado",
    "produtor": "Hermann",
    "safra": "2024",
@@ -545,7 +515,7 @@
    "guarda_ate": 2029,
    "guarda_fonte": "[Inferência] branco barricado de Alvarinho",
    "locais": {
-    "Cava": 1
+    "Geladeira": 1
    },
    "harmonizacao_fonte": "produtor (contrarrótulo)",
    "nivel": "mesa"
@@ -642,36 +612,6 @@
    "nivel": "topo"
   },
   {
-   "nome": "Schweigen Calcaire Blanc",
-   "produtor": "Jülg",
-   "safra": "2022",
-   "uva": "Chardonnay, Weißburgunder",
-   "regiao": "Schweigen, Pfalz",
-   "pais": "Alemanha",
-   "tipo": "branco",
-   "quantidade": 1,
-   "valor": "",
-   "comprado_em": "",
-   "harmonizacao": "Peixe branco grelhado; vieiras; aves com molho cremoso; Comté",
-   "nota": "",
-   "id": "schweigen-calcaire-blanc-julg-2022",
-   "abv": "12,5%",
-   "composicao": "Corte branco (Chardonnay + Weißburgunder) · VDP.Ortswein · solo calcário",
-   "amadurecimento": "12 meses em barrique + 18 meses em aço inox · sem filtração nem clarificação · vegano",
-   "fontes": "[Verificado — contrarrótulo] Trocken, 12 meses barrique + 18 meses inox, sem filtrar, VDP.Ortswein, 12,5%. [Verificado — ficha Jülg] uvas",
-   "certeza": "verificado",
-   "foto_frente": "fotos/schweigen-calcaire-blanc-julg-2022-frente.jpg",
-   "foto_verso": "fotos/schweigen-calcaire-blanc-julg-2022-verso.jpg",
-   "guarda_de": 2024,
-   "guarda_ate": 2030,
-   "guarda_fonte": "[Inferência] branco de barrica com longa borra e boa acidez",
-   "locais": {
-    "Adega inferior": 1
-   },
-   "harmonizacao_fonte": "",
-   "nivel": "mesa"
-  },
-  {
    "nome": "Riesling vom Buntsandstein",
    "produtor": "Wolf Birkweiler",
    "safra": "2024",
@@ -695,7 +635,7 @@
    "guarda_ate": 2032,
    "guarda_fonte": "[Inferência] Riesling seco de Erste Lage do Pfalz",
    "locais": {
-    "Cava": 1
+    "Adega inferior": 1
    },
    "harmonizacao_fonte": "",
    "nivel": "mesa",
@@ -748,6 +688,11 @@
    "id": "d-v-catena-cabernet-malbec-catena-zapata-2025",
    "data": "2026-11-20",
    "nota": "consumida (estava na geladeira)"
+  },
+  {
+   "id": "cordero-con-piel-de-lobo-mosquita-muerta-2025",
+   "data": "2026-12-30",
+   "nota": "consumida (estava: Geladeira)"
   }
  ],
  "locais_capacidade": {

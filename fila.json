@@ -23,7 +23,7 @@
    "vinho": "la-jovem-brut-la",
    "local": "Geladeira",
    "qtd": 1,
-   "estado": "pendente"
+   "estado": "aplicado"
   },
   {
    "id": "8ab17208bb29ea21ad691af2",
@@ -32,7 +32,7 @@
    "vinho": "cordero-con-piel-de-lobo-mosquita-muerta-2025",
    "local": "Geladeira",
    "qtd": 1,
-   "estado": "pendente"
+   "estado": "aplicado"
   },
   {
    "id": "363b6f2a9e9661f1b988ac8d",
@@ -57,28 +57,29 @@
    "vinho": "schweigen-calcaire-blanc-julg-2022",
    "local": "Adega inferior",
    "qtd": 1,
-   "estado": "pendente"
+   "estado": "aplicado"
   },
   {
    "id": "66b2522e6096aed6c41fc361",
    "t": "ditado",
    "ts": "2026-12-31T00:50:12.811Z",
    "texto": "Trouxe a garrafa Wolf da Cava para adega inferior",
-   "estado": "pendente"
+   "estado": "aplicado"
   },
   {
    "id": "ee6ff18a6b570c6ffc574801",
    "t": "ditado",
    "ts": "2026-12-31T00:58:08.120Z",
    "texto": "Peguei uma garrafa de Catena Malbec Malbec 2024 e trouxe para adega peguei ela na Cava viu transferi um dever Catena Cabernet Malbec 2025 da Adélia para geladeira assim como um Wolf também eu peguei e trouxe pra geladeira",
-   "estado": "pendente"
+   "estado": "confirmar",
+   "motivo": "o Malbec da Cava é o Malbec Argentino 2021? Ele foi para qual adega?"
   },
   {
    "id": "9a43042e338294ff8514ad71",
    "t": "ditado",
    "ts": "2026-12-31T00:58:39.424Z",
    "texto": "Adicionalmente eu trouxe um Alvarim barricado da Hermann da Cava para geladeira",
-   "estado": "pendente"
+   "estado": "aplicado"
   }
  ]
 }
