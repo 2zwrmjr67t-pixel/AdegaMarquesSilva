@@ -423,8 +423,9 @@
    "guarda_ate": 2035,
    "guarda_fonte": "[Inferência] linha D.V. Catena costuma pedir 2–3 anos de garrafa e guarda de ~10 anos; safra 2025 muito jovem",
    "locais": {
-    "Adega inferior": 4,
-    "Cava": 2
+    "Adega inferior": 3,
+    "Cava": 2,
+    "Geladeira": 1
    },
    "harmonizacao_fonte": "",
    "abv": "13,2%",
@@ -635,7 +636,7 @@
    "guarda_ate": 2032,
    "guarda_fonte": "[Inferência] Riesling seco de Erste Lage do Pfalz",
    "locais": {
-    "Adega inferior": 1
+    "Geladeira": 1
    },
    "harmonizacao_fonte": "",
    "nivel": "mesa",
